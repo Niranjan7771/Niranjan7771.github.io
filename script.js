@@ -1,66 +1,64 @@
 // Toggle mobile navigation menu
 function toggleMenu() {
-  const nav = document.querySelector('nav ul');
-  nav.classList.toggle('show');
+  const nav = document.querySelector(''nav ul'');
+  nav.classList.toggle(''show'');
 }
 
-// Attach click event to a hamburger icon (you'll need to add it in HTML)
-document.addEventListener('DOMContentLoaded', () => {
-  const hamburger = document.getElementById('hamburger');
+document.addEventListener(''DOMContentLoaded'', () => {
+  // Hamburger interactions and accessibility
+  const hamburger = document.getElementById(''hamburger'');
   if (hamburger) {
-    hamburger.addEventListener('click', toggleMenu);
+    hamburger.addEventListener(''click'', toggleMenu);
+    hamburger.addEventListener(''keydown'', (e) => {
+      if (e.key === ''Enter'' || e.key === '' '') {
+        e.preventDefault();
+        toggleMenu();
+      }
+    });
   }
 
   // Smooth scrolling
-  document.querySelectorAll('nav a[href^="#"]').forEach(link => {
-    link.addEventListener('click', function (e) {
+  document.querySelectorAll(''nav a[href^="#"]'').forEach(link => {
+    link.addEventListener(''click'', function (e) {
       e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
+      const target = document.querySelector(this.getAttribute(''href''));
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+        target.scrollIntoView({ behavior: ''smooth'', block: ''start'' });
       }
+      const nav = document.querySelector(''nav ul'');
+      nav.classList.remove(''show'');
     });
   });
 
-  // Lightbox for project images
-  const images = document.querySelectorAll('#projects img');
-  const lightbox = document.createElement('div');
-  lightbox.id = 'lightbox';
-  document.body.appendChild(lightbox);
-
-  images.forEach(img => {
-    img.addEventListener('click', () => {
-      lightbox.classList.add('active');
-      const fullImage = document.createElement('img');
-      fullImage.src = img.src;
-      fullImage.alt = img.alt;
-      while (lightbox.firstChild) {
-        lightbox.removeChild(lightbox.firstChild);
+  // Reveal-on-scroll animations using IntersectionObserver
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(''visible'');
+        observer.unobserve(entry.target);
       }
-      lightbox.appendChild(fullImage);
     });
-  });
+  }, { threshold: 0.1 });
 
-  lightbox.addEventListener('click', () => {
-    lightbox.classList.remove('active');
-  });
+  document.querySelectorAll(''.reveal'').forEach(el => observer.observe(el));
 
   // Contact form validation
-  const form = document.querySelector('form');
-  form.addEventListener('submit', function (e) {
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const message = form.message.value.trim();
+  const form = document.querySelector(''form'');
+  if (form) {
+    form.addEventListener(''submit'', function (e) {
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
 
-    let errors = [];
+      const errors = [];
+      if (!name) errors.push(''Name is required.'');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push(''Valid email is required.'');
+      if (!message) errors.push(''Message cannot be empty.'');
 
-    if (name === '') errors.push('Name is required.');
-    if (email === '' || !email.includes('@')) errors.push('Valid email is required.');
-    if (message === '') errors.push('Message cannot be empty.');
-
-    if (errors.length > 0) {
-      e.preventDefault();
-      alert(errors.join('\n'));
-    }
-  });
+      if (errors.length) {
+        e.preventDefault();
+        alert(errors.join(''\n''));
+      }
+    });
+  }
 });

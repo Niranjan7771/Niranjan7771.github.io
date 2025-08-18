@@ -1,17 +1,17 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A professional portfolio showcasing the work of a front-end developer.">
-  <title>Professional Portfolio - John Doe</title>
+  <meta name="description" content="Portfolio website of a front-end developer using HTML, CSS, and JavaScript.">
+  <title>My Portfolio</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <header>
-    <div id="hamburger">☰</div>
     <nav role="navigation">
+      <div id="hamburger" aria-label="Toggle navigation" role="button" tabindex="0">☰</div>
       <ul>
         <li><a href="#about-me">About Me</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -21,25 +21,23 @@
     </nav>
   </header>
 
-  <section id="about-me">
+  <section id="about-me" class="reveal">
     <h2>About Me</h2>
-    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile avatar" class="about-logo" />
+    <div class="about-logo" aria-hidden="true"></div>
     <p>I am a passionate front-end developer focused on building accessible, responsive, and user-friendly websites.</p>
   </section>
 
-  <section id="projects">
-    <h2>My Recent Work</h2>
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
     <article>
-      <figure>
-        <img src="project1.jpg" alt="Screenshot of Project One" />
-        <figcaption>Project One</figcaption>
-      </figure>
+      <div class="project-visual" aria-hidden="true"></div>
+      <h3>Project One</h3>
       <p>This project showcases my ability to build a responsive front-end interface using HTML, CSS, and JavaScript.</p>
     </article>
   </section>
 
-  <section id="skills">
-    <h2>My Technical Skills</h2>
+  <section id="skills" class="reveal">
+    <h2>Skills</h2>
     <ul>
       <li>HTML5</li>
       <li>CSS3</li>
@@ -49,8 +47,8 @@
     </ul>
   </section>
 
-  <section id="contact">
-    <h2>Get In Touch</h2>
+  <section id="contact" class="reveal">
+    <h2>Contact</h2>
     <form id="contact-form">
       <label for="name">Name:</label>
       <input type="text" id="name" name="name" required />
